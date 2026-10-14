@@ -22,7 +22,7 @@ export default function LegalPage() {
             </tr>
             <tr>
               <th className="py-4 pr-6 font-bold text-white w-40 whitespace-nowrap">所在地</th>
-              <td className="py-4">福岡県春日市小倉2丁目110-14</td>
+              <td className="py-4">〒550-0014 大阪府大阪市西区北堀江4-4-6 クリスタルグランツ北堀江1005</td>
             </tr>
             <tr>
               <th className="py-4 pr-6 font-bold text-white w-40 whitespace-nowrap">電話番号</th>
