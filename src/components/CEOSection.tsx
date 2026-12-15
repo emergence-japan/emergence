@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 
 const CEOSection = () => {
@@ -49,6 +50,9 @@ const CEOSection = () => {
           <div className="mt-12 pt-8 border-t border-white/10">
             <p className="text-gray-400 text-sm mb-1 uppercase tracking-widest font-bold">Representative Director</p>
             <p className="text-xl font-bold">浜田 陽介 (Emergence-Japan LLC 代表社員)</p>
+            <Link href="/profile" className="inline-block mt-6 text-sm text-accent hover:underline">
+              講師プロフィール・講演実績を見る →
+            </Link>
           </div>
         </motion.div>
       </div>

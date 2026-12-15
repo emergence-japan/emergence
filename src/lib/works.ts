@@ -1,3 +1,5 @@
+import { lectureHighlight } from './lectures'
+
 export const worksData = [
   {
     title: '高知県室戸市 地域活性化起業人（AI導入支援）',
@@ -30,7 +32,7 @@ export const worksData = [
   {
     title: '商工会議所・商工会でのセミナー実績',
     category: 'Seminar',
-    description: '大阪商工会議所をはじめ、全国50ヶ所以上の商工会議所・商工会にて、中小企業の経営者や担当者を対象にAI活用やDX推進をテーマとしたセミナーを多数実施。実務に即した具体的な手法を解説。',
+    description: `大阪商工会議所をはじめ、商工会議所・商工会を中心に${lectureHighlight}。中小企業の経営者や担当者を対象に、AI活用やDX推進、販促・自社分析などをテーマとしたセミナーを実施。実務に即した具体的な手法を解説。`,
     client: ['全国各地の商工会議所・商工会'],
     imageUrl: '/works/shokokai_new.jpg',
   },

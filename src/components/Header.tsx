@@ -12,6 +12,7 @@ const Header = () => {
     { name: 'Top', href: '/' },
     { name: 'Services', href: '/#services' },
     { name: 'Works', href: '/#works' },
+    { name: 'Profile', href: '/profile' },
     { name: 'Company', href: '/#about' },
   ]
 

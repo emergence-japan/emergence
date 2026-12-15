@@ -1,3 +1,5 @@
+import { lectureHighlight } from './lectures';
+
 export const services = {
   'ai': {
     title: 'AIによるカスタムシステムの構築',
@@ -321,7 +323,7 @@ export const services = {
       logo: '/bootcamp/AIpass.png',
       achievements: [
         '東京大学研究室でAI活用支援を担当',
-        '全国30箇所以上の商工会議所・商工会でセミナー講師',
+        `商工会議所・商工会を中心に${lectureHighlight}`,
         '生成AIパスポート認定者',
         '受講者全員が挫折なしで習得達成'
       ],
@@ -345,7 +347,7 @@ export const services = {
         description: '論理的に考える力、創造的に考える力、そして問いを立てる力。単に答えに辿り着くのではなく、自らの手で答えを創り出す力の大切さを説いている。思考のバイブルとなる一冊。（総合法令出版）',
         image: '/services/81Pp0RuqsML._SL1500_.jpg',
         amazonUrl: 'https://amzn.to/4qtPKQ0',
-        rakutenUrl: 'https://item.rakuten.co_jp/rakutenkobo-ebooks/36e4813d7dd73a8391ec578e5bdf2085/'
+        rakutenUrl: 'https://a.r10.to/hgh8Bu'
       }
     ],
     media: [
