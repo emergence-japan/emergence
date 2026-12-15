@@ -1,9 +1,17 @@
 import { worksData } from './works';
 import { services } from './services';
+import { lectureSessionsRounded } from './lectures';
 
 const trainingWork = worksData.find((work) => work.category === 'Training');
 
 export const TRAINING_CLIENTS: readonly string[] = trainingWork?.client ?? [];
+
+// Appearance counts confirmed by the lecturer, shown as "N回以上".
+export const APPEARANCES = {
+  total: 150,
+  training: 100,
+  lectures: lectureSessionsRounded,
+} as const;
 
 export const BOOKS = services.publishing.books;
 export const MEDIA = services.publishing.media;

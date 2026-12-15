@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { lectureSummary } from '@/lib/lectures';
-import { profileData, TRAINING_CLIENTS, SITE_URL, lectureHighlight, BOOKS, MEDIA } from '@/lib/profile';
+import { profileData, TRAINING_CLIENTS, SITE_URL, lectureHighlight, BOOKS, MEDIA, APPEARANCES } from '@/lib/profile';
 
 const buildPersonJsonLd = () => ({
   '@context': 'https://schema.org',
@@ -25,9 +25,9 @@ const buildPersonJsonLd = () => ({
 const toJsonLdHtml = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 
 const STATS = [
-  { value: lectureSummary.totalSessions, unit: '回', label: '延べ登壇回数' },
-  { value: lectureSummary.organizationCount, unit: '団体', label: '登壇先' },
-  { value: lectureSummary.prefectureCount, unit: '都府県', label: '登壇エリア' },
+  { value: APPEARANCES.total, unit: '回以上', label: '延べ登壇回数（講演・研修）' },
+  { value: lectureSummary.organizationCount, unit: '団体', label: '講演先（商工会議所・商工会ほか）' },
+  { value: lectureSummary.prefectureCount, unit: '都府県', label: '講演エリア' },
   { value: TRAINING_CLIENTS.length, unit: '社', label: '企業研修' },
 ];
 
@@ -74,6 +74,9 @@ const Stats = () => (
         </div>
       ))}
     </dl>
+    <p className="mt-4 text-sm text-gray-500">
+      内訳：講演 {APPEARANCES.lectures}回以上／企業研修 {APPEARANCES.training}回以上
+    </p>
   </section>
 );
 

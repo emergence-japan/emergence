@@ -72,6 +72,7 @@ export const lectureRecords: LectureRecord[] = [
   { organization: '対馬商工会', prefecture: '長崎県' },
   { organization: '松原商工会議所', prefecture: '大阪府' },
   { organization: '高島市商工会', prefecture: '滋賀県' },
+  { organization: '高島市商工会', prefecture: '滋賀県' }, // double-header: two sessions in one day
   { organization: '立山舟橋商工会', prefecture: '富山県' },
   { organization: '大阪府商工会連合会', prefecture: '大阪府' },
   { organization: '有田川町商工会', prefecture: '和歌山県' },
@@ -91,6 +92,9 @@ export const lectureRecords: LectureRecord[] = [
   { organization: '羽曳野市商工会', prefecture: '大阪府' },
   { organization: '鶴来商工会', prefecture: '石川県' },
   { organization: '高岡市商工会', prefecture: '富山県' },
+  { organization: '室戸市役所', prefecture: '高知県' },
+  { organization: '室戸市役所', prefecture: '高知県' },
+  { organization: '室戸市役所', prefecture: '高知県' },
 ];
 
 const prefectureRank = (prefecture: string): number => {
@@ -121,4 +125,7 @@ export const summarizeLectures = (records: readonly LectureRecord[]): LectureSum
 
 export const lectureSummary = summarizeLectures(lectureRecords);
 
-export const lectureHighlight = `全国${lectureSummary.prefectureCount}都府県・${lectureSummary.organizationCount}団体で延べ${lectureSummary.totalSessions}回登壇`;
+// Shown rounded down to the nearest 10 (e.g. 62 -> "60回以上").
+export const lectureSessionsRounded = Math.floor(lectureSummary.totalSessions / 10) * 10;
+
+export const lectureHighlight = `全国${lectureSummary.prefectureCount}都府県・${lectureSummary.organizationCount}団体で${lectureSessionsRounded}回以上登壇`;

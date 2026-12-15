@@ -72,6 +72,7 @@ export const worksData = [
       '株式会社チンタイバンク',
       '株式会社浅田鉄工',
       '株式会社真栄産業',
+      '城陽冷熱株式会社',
     ],
     imageUrl: '/works/training1_new.jpg',
   },

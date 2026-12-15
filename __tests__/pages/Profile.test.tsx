@@ -8,9 +8,15 @@ describe('Profile page', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('浜田 陽介')
   })
 
+  it('shows confirmed appearance counts with a breakdown', () => {
+    render(<ProfilePage />)
+    expect(screen.getByText('150')).toBeInTheDocument()
+    expect(screen.getByText(/講演 60回以上／企業研修 100回以上/)).toBeInTheDocument()
+  })
+
   it('shows lecture totals derived from the data', () => {
     render(<ProfilePage />)
-    expect(screen.getAllByText(String(lectureSummary.totalSessions)).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/60回以上登壇/).length).toBeGreaterThan(0)
     expect(screen.getAllByText(String(lectureSummary.organizationCount)).length).toBeGreaterThan(0)
   })
 
