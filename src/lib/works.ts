@@ -1,5 +1,12 @@
 export const worksData = [
   {
+    title: '高知県室戸市 地域活性化起業人（AI導入支援）',
+    category: 'AI Solution',
+    description: '2026年8月より、総務省「地域活性化起業人」として高知県室戸市役所に着任。行政業務への生成AI導入を推進し、職員研修の実施、AI利用ルール・ガイドラインの策定、各業務へのAI活用の定着までを一貫して支援。',
+    client: ['高知県室戸市役所'],
+    imageUrl: '/works/muroto.jpg',
+  },
+  {
     title: '東京大学 大学院情報学環 藤本研究室 AI活用サポート',
     category: 'AI Solution',
     description: '最先端のメディア学習研究を支援するため、AIの高度な活用方法に関する技術サポートおよびコンサルティングを提供。',
