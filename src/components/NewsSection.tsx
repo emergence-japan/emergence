@@ -1,37 +1,10 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
-
-interface NewsItem {
-  date: string;
-  category: string;
-  title: string;
-  link?: string;
-}
-
-const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw-yHE2Bo63J8cmdmHKAU5RA3iOmuRMINgPKr3I8EGavYtMlxZbaxDpQC7OBse1QS_LkQ/exec';
+import { newsData } from '@/lib/news'
 
 const NewsSection = () => {
-  const [newsList, setNewsList] = useState<NewsItem[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchNews = async () => {
-      try {
-        const response = await fetch(GAS_ENDPOINT);
-        const data = await response.json();
-        if (Array.isArray(data)) {
-          setNewsList(data);
-        }
-      } catch (error) {
-        console.error('Failed to fetch news:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchNews();
-  }, []);
+  const newsList = newsData;
 
   return (
     <section id="news" className="py-24 bg-transparent">
@@ -50,11 +23,7 @@ const NewsSection = () => {
             </span>
           </div>
 
-          {loading ? (
-            <div className="py-12 text-center text-gray-500 animate-pulse">
-              Loading news...
-            </div>
-          ) : newsList.length > 0 ? (
+          {newsList.length > 0 ? (
             <ul className="divide-y divide-white/10">
               {newsList.map((item, index) => (
                 <motion.li
