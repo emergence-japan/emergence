@@ -1,9 +1,11 @@
 import { Metadata } from 'next'
 import LegalWrapper from '@/components/LegalWrapper'
+import { SITE_URL } from '@/lib/profile'
 
 export const metadata: Metadata = {
   title: 'プライバシーポリシー | Emergence-Japan LLC',
   description: 'Emergence-Japan LLC のプライバシーポリシーについて。個人情報の取扱い、利用目的、第三者提供等に関する方針を掲載しています。',
+  alternates: { canonical: `${SITE_URL}/privacy` },
 }
 
 export default function PrivacyPage() {

@@ -1,9 +1,11 @@
 import { Metadata } from 'next'
 import LegalWrapper from '@/components/LegalWrapper'
+import { SITE_URL } from '@/lib/profile'
 
 export const metadata: Metadata = {
   title: '利用規約 | Emergence-Japan LLC',
   description: 'Emergence-Japan LLC の利用規約について。本サイトおよび提供サービスの利用条件、免責事項、禁止事項等を定めています。',
+  alternates: { canonical: `${SITE_URL}/terms` },
 }
 
 export default function TermsPage() {

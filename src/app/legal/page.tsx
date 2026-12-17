@@ -1,9 +1,11 @@
 import { Metadata } from 'next'
 import LegalWrapper from '@/components/LegalWrapper'
+import { SITE_URL } from '@/lib/profile'
 
 export const metadata: Metadata = {
   title: '特定商取引法に基づく表記 | Emergence-Japan LLC',
   description: 'Emergence-Japan LLC の特定商取引法に基づく表記です。運営者情報、連絡先、役務の対価等に関する情報を掲載しています。',
+  alternates: { canonical: `${SITE_URL}/legal` },
 }
 
 export default function LegalPage() {

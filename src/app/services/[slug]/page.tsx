@@ -7,6 +7,7 @@ import { motion } from 'framer-motion'
 // Note: framer-motion components need to be in a client component.
 // We will create a wrapper for the animations.
 import ServiceDetailClient from './ServiceDetailClient'
+import { SITE_URL } from '@/lib/profile'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
@@ -14,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${service?.title || 'Service'} | Emergence-Japan LLC`,
     description: service?.description || '',
+    alternates: { canonical: `${SITE_URL}/services/${slug}` },
   }
 }
 

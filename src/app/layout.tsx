@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { SITE_URL } from "@/lib/profile";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Emergence-Japan LLC | テクノロジーの力で新たな可能性を。",
     description: "AIと教養を融合させた独自の視点で、企業の変革を支援する Emergence-Japan LLC の公式サイトです。",
-    url: "https://emergence-japan.com",
+    url: SITE_URL,
     siteName: "Emergence-Japan LLC",
     locale: "ja_JP",
     type: "website",
@@ -37,6 +38,8 @@ export const metadata: Metadata = {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
   robots: "index, follow",
+  // Home canonical. Every other indexable page overrides this with its own URL.
+  alternates: { canonical: SITE_URL },
 };
 
 export const viewport = {
