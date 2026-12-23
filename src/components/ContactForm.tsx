@@ -4,7 +4,8 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'framer-motion'
 import { contactSchema, ContactFormData } from '@/lib/schema'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { HONEYPOT_FIELD } from '@/lib/spamGuard'
 import SuccessMessage from './SuccessMessage'
 
 interface ContactFormProps {
@@ -14,6 +15,8 @@ interface ContactFormProps {
 const ContactForm = ({ onSuccess }: ContactFormProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [startedAt] = useState(() => Date.now())
+  const honeypotRef = useRef<HTMLInputElement>(null)
   const {
     register,
     handleSubmit,
@@ -32,7 +35,11 @@ const ContactForm = ({ onSuccess }: ContactFormProps) => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          [HONEYPOT_FIELD]: honeypotRef.current?.value ?? '',
+          startedAt,
+        }),
       })
       
       const result = await response.json()
@@ -136,6 +143,24 @@ const ContactForm = ({ onSuccess }: ContactFormProps) => {
         />
         {errors.message && <p className={errorStyles}>{errors.message.message}</p>}
       </div>
+
+      {/* Honeypot: invisible to people, often filled in by bots */}
+      <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+        <label htmlFor={HONEYPOT_FIELD}>Leave this field empty</label>
+        <input
+          id={HONEYPOT_FIELD}
+          name={HONEYPOT_FIELD}
+          type="text"
+          ref={honeypotRef}
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
+
+      <p className="text-xs text-gray-500">
+        ※ 営業・勧誘目的のご連絡はご遠慮ください。
+      </p>
 
       <motion.button
         whileHover={{ scale: 1.02 }}

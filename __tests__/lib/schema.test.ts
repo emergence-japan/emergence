@@ -2,6 +2,7 @@ import { contactSchema } from '@/lib/schema'
 
 describe('contactSchema', () => {
   const validData = {
+    inquiryType: 'ai_solution',
     company: 'Emergence-Japan LLC',
     name: '浜田 陽介',
     email: 'test@example.com',
